@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H Builds — 24-Day Freedom Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #05050F;
+    --surface: #0D0D1F;
+    --border: #1A1A35;
+    --accent: #7B61FF;
+    --accent2: #00E5A0;
+    --accent3: #FF6B35;
+    --warn: #FFB800;
+    --text: #E8E8F0;
+    --muted: #6B6B8A;
+    --danger: #FF4466;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘DM Sans’, sans-serif;
+font-size: 14px;
+line-height: 1.6;
+min-height: 100vh;
+}
+
+/* GRAIN OVERLAY */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’ opacity=‘0.04’/%3E%3C/svg%3E”);
+pointer-events: none;
+z-index: 9999;
+opacity: 0.4;
+}
+
+.page {
+max-width: 900px;
+margin: 0 auto;
+padding: 40px 20px 80px;
+}
+
+/* HEADER */
+.header {
+border-bottom: 1px solid var(–border);
+padding-bottom: 32px;
+margin-bottom: 40px;
+}
+
+.label {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+letter-spacing: 0.2em;
+color: var(–accent);
+text-transform: uppercase;
+margin-bottom: 12px;
+}
+
+h1 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(48px, 10vw, 88px);
+line-height: 0.9;
+letter-spacing: 0.02em;
+color: var(–text);
+margin-bottom: 16px;
+}
+
+h1 span { color: var(–accent2); }
+
+.sub {
+color: var(–muted);
+font-size: 13px;
+max-width: 500px;
+line-height: 1.7;
+}
+
+/* GOAL STRIP */
+.goal-strip {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+gap: 12px;
+margin-bottom: 40px;
+}
+
+.goal-card {
+background: var(–surface);
+border: 1px solid var(–border);
+border-radius: 8px;
+padding: 16px;
+}
+
+.goal-card .g-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.15em;
+color: var(–muted);
+text-transform: uppercase;
+margin-bottom: 6px;
+}
+
+.goal-card .g-val {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 28px;
+letter-spacing: 0.02em;
+}
+
+.goal-card .g-note {
+font-size: 11px;
+color: var(–muted);
+margin-top: 2px;
+}
+
+.c-green { color: var(–accent2); }
+.c-purple { color: var(–accent); }
+.c-orange { color: var(–accent3); }
+.c-warn { color: var(–warn); }
+.c-danger { color: var(–danger); }
+
+/* PHASE HEADER */
+.phase {
+margin-bottom: 36px;
+}
+
+.phase-header {
+display: flex;
+align-items: center;
+gap: 16px;
+margin-bottom: 20px;
+padding-bottom: 12px;
+border-bottom: 1px solid var(–border);
+}
+
+.phase-num {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 48px;
+line-height: 1;
+color: var(–border);
+width: 48px;
+flex-shrink: 0;
+}
+
+.phase-info {}
+.phase-title {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 26px;
+letter-spacing: 0.04em;
+margin-bottom: 2px;
+}
+.phase-dates {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+color: var(–muted);
+letter-spacing: 0.1em;
+}
+
+/* DAY CARDS */
+.days {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.day {
+background: var(–surface);
+border: 1px solid var(–border);
+border-radius: 8px;
+overflow: hidden;
+transition: border-color 0.2s;
+}
+
+.day:hover { border-color: var(–accent); }
+
+.day-header {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 14px 16px;
+cursor: pointer;
+user-select: none;
+}
+
+.day-num {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+color: var(–muted);
+width: 48px;
+flex-shrink: 0;
+}
+
+.day-date {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+color: var(–accent);
+width: 90px;
+flex-shrink: 0;
+}
+
+.day-title {
+font-weight: 600;
+font-size: 13px;
+flex: 1;
+}
+
+.day-tags {
+display: flex;
+gap: 6px;
+flex-wrap: wrap;
+}
+
+.tag {
+font-family: ‘DM Mono’, monospace;
+font-size: 9px;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+padding: 2px 8px;
+border-radius: 4px;
+border: 1px solid;
+}
+
+.tag-setup { color: var(–accent); border-color: var(–accent); }
+.tag-outreach { color: var(–accent2); border-color: var(–accent2); }
+.tag-build { color: var(–accent3); border-color: var(–accent3); }
+.tag-money { color: var(–warn); border-color: var(–warn); }
+.tag-admin { color: var(–muted); border-color: var(–muted); }
+.tag-college { color: var(–danger); border-color: var(–danger); }
+.tag-close { color: #FF61DC; border-color: #FF61DC; }
+
+.day-toggle {
+font-size: 16px;
+color: var(–muted);
+transition: transform 0.2s;
+flex-shrink: 0;
+}
+
+.day-body {
+display: none;
+padding: 0 16px 16px;
+border-top: 1px solid var(–border);
+}
+
+.day-body.open { display: block; }
+.day-header.open .day-toggle { transform: rotate(180deg); }
+
+.task-list {
+list-style: none;
+margin-top: 12px;
+}
+
+.task-list li {
+display: flex;
+gap: 10px;
+padding: 6px 0;
+border-bottom: 1px solid rgba(255,255,255,0.04);
+font-size: 13px;
+line-height: 1.5;
+align-items: flex-start;
+}
+
+.task-list li:last-child { border-bottom: none; }
+
+.task-icon { flex-shrink: 0; margin-top: 2px; }
+
+.task-note {
+background: rgba(123,97,255,0.08);
+border-left: 2px solid var(–accent);
+padding: 10px 12px;
+border-radius: 0 4px 4px 0;
+margin-top: 10px;
+font-size: 12px;
+color: var(–muted);
+line-height: 1.6;
+}
+
+.task-note strong { color: var(–text); }
+
+.time-note {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+color: var(–warn);
+margin-top: 8px;
+letter-spacing: 0.05em;
+}
+
+/* SCRIPT BOX */
+.script {
+background: #0A0A1A;
+border: 1px solid var(–border);
+border-radius: 6px;
+padding: 14px;
+margin-top: 12px;
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+line-height: 1.8;
+color: var(–accent2);
+white-space: pre-wrap;
+}
+
+.script-label {
+font-size: 10px;
+letter-spacing: 0.15em;
+color: var(–muted);
+text-transform: uppercase;
+margin-bottom: 8px;
+}
+
+/* SETUP TABLE */
+.setup-table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 12px;
+font-size: 12px;
+}
+
+.setup-table th {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.1em;
+color: var(–muted);
+text-transform: uppercase;
+text-align: left;
+padding: 6px 10px;
+border-bottom: 1px solid var(–border);
+}
+
+.setup-table td {
+padding: 8px 10px;
+border-bottom: 1px solid rgba(255,255,255,0.04);
+vertical-align: top;
+}
+
+.setup-table tr:last-child td { border-bottom: none; }
+
+.free { color: var(–accent2); font-weight: 600; }
+.cost { color: var(–warn); }
+
+/* INCOME TRACKER */
+.income-strip {
+background: var(–surface);
+border: 1px solid var(–border);
+border-radius: 8px;
+padding: 20px;
+margin: 36px 0;
+}
+
+.income-title {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 20px;
+letter-spacing: 0.04em;
+margin-bottom: 16px;
+color: var(–accent2);
+}
+
+.income-rows { display: flex; flex-direction: column; gap: 8px; }
+
+.income-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 8px 12px;
+background: rgba(0,229,160,0.04);
+border-radius: 4px;
+border: 1px solid rgba(0,229,160,0.1);
+font-size: 12px;
+}
+
+.income-row .ir-label { color: var(–muted); }
+.income-row .ir-val {
+font-family: ‘DM Mono’, monospace;
+color: var(–accent2);
+font-size: 13px;
+}
+
+.income-total {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 10px 12px;
+background: rgba(0,229,160,0.1);
+border-radius: 4px;
+border: 1px solid var(–accent2);
+margin-top: 8px;
+}
+
+.income-total .it-label {
+font-weight: 600;
+font-size: 13px;
+}
+
+.income-total .it-val {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 22px;
+color: var(–accent2);
+}
+
+/* FOOTER */
+.footer-note {
+background: rgba(255,180,0,0.06);
+border: 1px solid rgba(255,180,0,0.2);
+border-radius: 8px;
+padding: 20px;
+margin-top: 40px;
+}
+
+.footer-note h3 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 20px;
+letter-spacing: 0.04em;
+color: var(–warn);
+margin-bottom: 12px;
+}
+
+.footer-note p {
+font-size: 12px;
+color: var(–muted);
+line-height: 1.8;
+margin-bottom: 6px;
+}
+
+.footer-note p:last-child { margin-bottom: 0; }
+.footer-note strong { color: var(–text); }
+
+@media (max-width: 600px) {
+.day-date { display: none; }
+.goal-strip { grid-template-columns: 1fr 1fr; }
+}
+</style>
+
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="label">// H Builds — Operational Roadmap · May–Jun 2026</div>
+    <h1>24-DAY<br><span>FREEDOM</span><br>PLAN</h1>
+    <p class="sub">Generated: 7 May 2026 · Target: 31 May 2026 · Goal: Move out independently with recurring client income. Every day mapped to your real schedule.</p>
+  </div>
+
+  <!-- GOAL STRIP -->
+
+  <div class="goal-strip">
+    <div class="goal-card">
+      <div class="g-label">Target Date</div>
+      <div class="g-val c-accent" style="color:var(--accent)">31 MAY</div>
+      <div class="g-note">24 days from today</div>
+    </div>
+    <div class="goal-card">
+      <div class="g-label">Cash Needed</div>
+      <div class="g-val c-green">£2,000</div>
+      <div class="g-note">Deposit + first month + float</div>
+    </div>
+    <div class="goal-card">
+      <div class="g-label">Clients Needed</div>
+      <div class="g-val c-purple">7+</div>
+      <div class="g-note">@ £300/mo = £2,100 MRR</div>
+    </div>
+    <div class="goal-card">
+      <div class="g-label">Current MRR</div>
+      <div class="g-val c-orange">£0</div>
+      <div class="g-note">All outreach still to do</div>
+    </div>
+    <div class="goal-card">
+      <div class="g-label">Warm Lead</div>
+      <div class="g-val c-warn">1</div>
+      <div class="g-note">Close this week — priority #1</div>
+    </div>
+    <div class="goal-card">
+      <div class="g-label">Budget</div>
+      <div class="g-val c-danger">£45</div>
+      <div class="g-note">Cash only — spend wisely</div>
+    </div>
+  </div>
+
+  <!-- ============ PHASE 1 ============ -->
+
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">01</div>
+      <div class="phase-info">
+        <div class="phase-title c-purple" style="color:var(--accent)">Foundation & First Close</div>
+        <div class="phase-dates">07 MAY – 13 MAY · WEEK 1 · Days 1–7</div>
+      </div>
+    </div>
+    <div class="days">
+
+```
+  <!-- DAY 1 -->
+  <div class="day">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">DAY 01</span>
+      <span class="day-date">Thu 8 May</span>
+      <span class="day-title">Fix the Portfolio & Business Infrastructure</span>
+      <div class="day-tags"><span class="tag tag-setup">Setup</span></div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <ul class="task-list">
+        <li><span class="task-icon">📧</span><span>Set up <strong>hello@hbuilds.co.uk</strong> — use Zoho Mail free tier (works with custom domain, free for 1 user). If domain not yet bought, use Gmail with custom alias for now.</span></li>
+        <li><span class="task-icon">📱</span><span>Link your personal number to WhatsApp Business (not regular WhatsApp). Set a business profile, hours, and a short auto-reply: <em>"Hi! Thanks for reaching out to H Builds. I'll reply within a few hours."</em></span></li>
+        <li><span class="task-icon">🌐</span><span>Update portfolio placeholders: add your real WhatsApp number, email, and location (West Midlands, UK). Push to Vercel — takes 5 minutes.</span></li>
+        <li><span class="task-icon">💳</span><span>On Revolut: set up a "Business" pot named <em>H Builds Income</em> — every client payment goes here. Keeps it clean and separate from personal.</span></li>
+        <li><span class="task-icon">📄</span><span>Download and customise your contract template (see Day 2). Save it as a PDF. You'll need this before any client pays.</span></li>
+      </ul>
+      <div class="task-note"><strong>Why today matters:</strong> You can't send a warm lead a WhatsApp with placeholder contact info on the site. Fix this first or you'll lose credibility before the first call.</div>
+      <div class="time-note">⏱ You're free all evening — block 6pm–10pm for this. 4 hours is enough.</div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">DAY 02</span>
+      <span class="day-date">Fri 9 May</span>
+      <span class="day-title">Contract + Payment Setup + Message Warm Lead</span>
+      <div class="day-tags"><span class="tag tag-admin">Admin</span><span class="tag tag-close">Close</span><span class="tag tag-college">College 9–4</span></div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <ul class="task-list">
+        <li><span class="task-icon">📄</span><span><strong>Contract template:</strong> Use a free UK freelance contract from <em>AND Digital</em> or <em>Simply-Docs</em> free sample. Key clauses you need: payment terms (50% upfront, 50% on launch), retainer terms (monthly, 30 days notice to cancel), IP ownership (client owns final site), and scope definition. Save as PDF on Google Drive.</span></li>
+        <li><span class="task-icon">💰</span><span><strong>Payment flow:</strong> For now — Revolut personal for bank transfers, PayPal for anyone who prefers card. Both are already verified. When client agrees, send them your Revolut details for bank transfer (no fees). Add a note: "H Builds — [Client Name] — Retainer May".</span></li>
+        <li><span class="task-icon">💬</span><span><strong>Message your warm lead today.</strong> Use the script below. Do this in the evening after college (after 5pm).</span></li>
+      </ul>
+      <div class="script-label">WhatsApp script — warm lead first contact</div>
+      <div class="script">Hi [Name], hope you're well.
+```
+
+I’m H — I build and manage websites for local businesses on a monthly retainer. I came across [their business name] and thought your online presence could work a lot harder for you.
+
+I’ve already built a demo site in your niche — you can see the kind of work I do at h-builds-v2.vercel.app
+
+My starter plan is £300/mo — that covers hosting, the build, updates and support. No big upfront cost.
+
+Would you be open to a quick 15-min call this week to see if it’s a fit?</div>
+<div class="time-note">⏱ College 9–4, kickboxing 5–8. Send the WhatsApp message at 4:15pm on the bus home or just before kickboxing.</div>
+</div>
+</div>
+
+```
+  <!-- DAY 3 -->
+  <div class="day">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">DAY 03</span>
+      <span class="day-date">Sat 10 May</span>
+      <span class="day-title">Outreach Day — 20 Barbers Contacted</span>
+      <div class="day-tags"><span class="tag tag-outreach">Outreach</span></div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <ul class="task-list">
+        <li><span class="task-icon">🔍</span><span><strong>Find 20 barbers:</strong> Google Maps → "barbers near Birmingham/Wolverhampton/Dudley" → filter: no website or outdated site. Look for ones with good reviews but a weak/no online presence. This is your goldmine.</span></li>
+        <li><span class="task-icon">📋</span><span>Build a simple tracker in Google Sheets: Name | Location | Phone/WhatsApp | Email | Status | Date Contacted | Notes. You need this to stay organised across 50+ prospects.</span></li>
+        <li><span class="task-icon">💬</span><span>Send 20 WhatsApp messages using the script from Day 2 (adjusted for cold outreach — see below). Space them out — don't blast all at once.</span></li>
+        <li><span class="task-icon">📧</span><span>For any barber with an email on their Google listing — send a slightly longer email version too.</span></li>
+      </ul>
+      <div class="script-label">Cold WhatsApp — barber version</div>
+      <div class="script">Hi [Name], I found [Shop Name] on Google — love the reviews.
+```
+
+I build websites for barbers across the West Midlands. A lot of shops are losing bookings to competitors who have a slicker online presence — I help fix that.
+
+My plan covers the full site, hosting, and monthly updates for £300/mo. I’ve built a barber demo you can view here: h-builds-v2.vercel.app/barber-site.html
+
+Worth a quick chat? No pressure at all.</div>
+<div class="task-note"><strong>Target:</strong> 20 messages sent by end of Saturday. Expect 2–4 replies from 20. That’s normal and fine.</div>
+<div class="time-note">⏱ Free all day. Block 10am–1pm for research and tracker, 1pm–4pm for outreach.</div>
+</div>
+</div>
+
+```
+  <!-- DAY 4 -->
+  <div class="day">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">DAY 04</span>
+      <span class="day-date">Sun 11 May</span>
+      <span class="day-title">Follow-Ups + Expand Niche Research</span>
+      <div class="day-tags"><span class="tag tag-outreach">Outreach</span><span class="tag tag-setup">Setup</span></div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <ul class="task-list">
+        <li><span class="task-icon">💬</span><span>Reply to any responses from yesterday. If someone's interested, move to a call — suggest Monday or Tuesday evening (your coding class is Tue 5–8, so Mon evening works).</span></li>
+        <li><span class="task-icon">🔍</span><span>Research 2 additional niches to diversify: <strong>nail salons</strong> and <strong>local restaurants</strong> — same pattern, no/weak website, decent reviews. Add 20 more prospects to your tracker (don't message yet).</span></li>
+        <li><span class="task-icon">📊</span><span>Review your tracker — update statuses. Anyone who hasn't replied to the warm lead message, send a polite follow-up.</span></li>
+      </ul>
+      <div class="task-note"><strong>Note on niches:</strong> Barbers are your strongest niche because you have the demo. Nail salons and restaurants are close second — your existing demos cover restaurants. Stick to what you can show visually.</div>
+      <div class="time-note">⏱ Free all day. Keep it light — 3–4 hours max. Rest matters too.</div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">DAY 05</span>
+      <span class="day-date">Mon 12 May</span>
+      <span class="day-title">Sales Call Prep + First Call (If Booked)</span>
+      <div class="day-tags"><span class="tag tag-close">Close</span><span class="tag tag-college">College 9–4</span></div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <ul class="task-list">
+        <li><span class="task-icon">📞</span><span>If warm lead or any prospect booked a call — do it this evening (after 4pm). Keep it to 15 minutes. Goal: understand their pain, confirm budget tolerance, close with "I'll send you the scope and contract tonight."</span></li>
+        <li><span class="task-icon">📋</span><span><strong>Call structure:</strong> (1) Ask about their business — what do customers say when they find them? (2) Ask: do you currently have a website? How do most clients find you? (3) Present: I can build and manage your site for £300/mo — all included. (4) Close: "If that sounds good, I can send you a short contract and get started this week."</span></li>
+        <li><span class="task-icon">📧</span><span>Send 10 more outreach messages to the restaurant/nail salon prospects from yesterday's research.</span></li>
+      </ul>
+      <div class="time-note">⏱ College 9–4. Free from 4pm onwards. Target calls 5–7pm.</div>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">DAY 06</span>
+      <span class="day-date">Tue 13 May</span>
+      <span class="day-title">Contract Sent + Deposit Chased</span>
+      <div class="day-tags"><span class="tag tag-close">Close</span><span class="tag tag-money">Money</span><span class="tag tag-college">Volunteering 9–2 · Class 5–8</span></div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <ul class="task-list">
+        <li><span class="task-icon">📄</span><span>For any prospect who said yes on a call — send contract as PDF via WhatsApp with a message: <em>"Here's the short agreement I mentioned — just reply 'I agree' and send the first month's retainer (£300) to confirm your spot. Kick off this week."</em></span></li>
+        <li><span class="task-icon">💳</span><span>As soon as payment lands in Revolut — screenshot it. Start their project immediately. Speed builds trust.</span></li>
+        <li><span class="task-icon">💬</span><span>Use the 2–5pm window (between volunteering and class) to send 10 more messages.</span></li>
+      </ul>
+      <div class="task-note"><strong>On "I agree" contracts:</strong> For £300/mo retainer clients, a WhatsApp "I agree" + payment is sufficient for now. You can formalise later. Don't let admin slow down a close.</div>
+      <div class="time-note">⏱ Volunteering 9–2, free 2–5pm, coding class 5–8pm. Use 2–5pm window hard.</div>
+    </div>
+  </div>
+
+  <!-- DAY 7 -->
+  <div class="day">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">DAY 07</span>
+      <span class="day-date">Wed 14 May</span>
+      <span class="day-title">Week 1 Review + Start First Build</span>
+      <div class="day-tags"><span class="tag tag-build">Build</span><span class="tag tag-college">College 9–12 · Class 5–8</span></div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <ul class="task-list">
+        <li><span class="task-icon">📊</span><span>Review your tracker: How many contacted? How many replied? How many calls booked? How many paid? Update all statuses.</span></li>
+        <li><span class="task-icon">🎯</span><span><strong>Week 1 target check:</strong> You should have 1 paying client (warm lead ideally), 40–50 businesses messaged, 3–5 calls either done or booked.</span></li>
+        <li><span class="task-icon">⚙️</span><span>If first client has paid — start their build. Clone your barber demo as a base, swap content for their brand. Target 5–7 days to deliver. This earns trust fast and gets the testimonial.</span></li>
+      </ul>
+      <div class="time-note">⏱ College 9–12, free 12–5pm — use this for the build. Class 5–8pm.</div>
+    </div>
+  </div>
+
+</div>
+```
+
+  </div>
+
+  <!-- ============ PHASE 2 ============ -->
+
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">02</div>
+      <div class="phase-info">
+        <div class="phase-title" style="color:var(--accent2)">Scale Outreach & Close Pipeline</div>
+        <div class="phase-dates">14 MAY – 21 MAY · WEEK 2 · Days 8–14</div>
+      </div>
+    </div>
+    <div class="days">
+
+```
+  <div class="day">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">DAY 08</span>
+      <span class="day-date">Thu 15 May</span>
+      <span class="day-title">100-Business List Complete + Referral Strategy</span>
+      <div class="day-tags"><span class="tag tag-outreach">Outreach</span></div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <ul class="task-list">
+        <li><span class="task-icon">📋</span><span>Your tracker should hit 100 businesses total by end of today. Add 50 new ones — pull from Google Maps across Birmingham, Wolverhampton, Dudley, West Brom, Smethwick. Niches: barbers, nail salons, restaurants, beauty salons, local trades (plumbers, electricians — they almost never have good sites).</span></li>
+        <li><span class="task-icon">💬</span><span>Send 15 new outreach messages. Tweak subject/opening line based on what's getting replies — double down on what works.</span></li>
+        <li><span class="task-icon">🤝</span><span><strong>Referral ask:</strong> Message anyone who's replied positively but not yet signed — "Do you know any other business owners who might benefit? I'll give you a month free if they sign up."</span></li>
+      </ul>
+      <div class="time-note">⏱ Free all day Thursday — full outreach day. 6+ hours available.</div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">DAY 09</span>
+      <span class="day-date">Fri 16 May</span>
+      <span class="day-title">Build Day — Deliver First Client Site</span>
+      <div class="day-tags"><span class="tag tag-build">Build</span><span class="tag tag-college">College 9–4 · Kickboxing 5–8</span></div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <ul class="task-list">
+        <li><span class="task-icon">⚙️</span><span>Push hard to finish client 1's site this week. If college is taking focus, use the commute to review content, plan sections, draft copy for their site on notes app.</span></li>
+        <li><span class="task-icon">🌐</span><span><strong>Hosting setup for client:</strong> Deploy on Vercel (free). Buy their domain from Namecheap (~£8–12/year — cheapest you'll find, add to their invoice). Set up Cloudflare DNS in front of it for speed and SSL.</span></li>
+        <li><span class="task-icon">📸</span><span>Ask client to send 5–10 photos of their shop, staff, logo. Use these in the site — makes it personal and far better than stock photos.</span></li>
+      </ul>
+      <div class="task-note"><strong>Domain cost:</strong> The £8–12 domain for their site should be invoiced to the client separately or absorbed into the build fee — not coming from your £45. Clarify upfront: "Domain registration is a one-off £10 added to your first invoice."</div>
+      <div class="time-note">⏱ College 9–4, kickboxing 5–8. Very tight day — prep work only. Do the bulk Thu/Sat/Sun.</div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">DAY 10</span>
+      <span class="day-date">Sat 17 May</span>
+      <span class="day-title">Big Outreach Push — 30 Messages + 2 Calls</span>
+      <div class="day-tags"><span class="tag tag-outreach">Outreach</span><span class="tag tag-close">Close</span></div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <ul class="task-list">
+        <li><span class="task-icon">💬</span><span>Send 30 messages today — your biggest single outreach day. Split: 15 barbers, 10 restaurants, 5 nail salons/beauty. Personalise the first line for each (mention their business name, a recent Google review, or something specific).</span></li>
+        <li><span class="task-icon">📞</span><span>Book and run 2 sales calls today if possible — Saturday is actually great as business owners are often more relaxed and available.</span></li>
+        <li><span class="task-icon">📊</span><span>Update tracker. Count: messages sent, replies, calls done, clients signed, revenue. You should be approaching £600–£900 MRR by end of this week.</span></li>
+      </ul>
+      <div class="time-note">⏱ Free all day — commit 9am–3pm to this. Afternoon free for build work or rest.</div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">DAYS 11–14</span>
+      <span class="day-date">19–21 May</span>
+      <span class="day-title">Deliver, Close, Repeat — Hit £1,200 MRR</span>
+      <div class="day-tags"><span class="tag tag-build">Build</span><span class="tag tag-close">Close</span><span class="tag tag-money">Money</span></div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <ul class="task-list">
+        <li><span class="task-icon">🎯</span><span><strong>End of Week 2 target: 4 paying clients = £1,200 MRR.</strong> You need 4 clients paying £300/mo each. At 10–15% conversion on outreach, you need ~30–40 conversations active. You'll have done 100+ messages by now — this is achievable.</span></li>
+        <li><span class="task-icon">⚙️</span><span>Launch client 1's site this week if not already done. Send them a Loom video walkthrough of the site — massively increases perceived value and gets referrals.</span></li>
+        <li><span class="task-icon">💬</span><span>Ask client 1 for a WhatsApp voice note testimonial or a Google review. This becomes social proof for closing future clients.</span></li>
+        <li><span class="task-icon">📞</span><span>Continue daily outreach — 10 messages minimum every day you're not in college all day.</span></li>
+      </ul>
+      <div class="task-note"><strong>Conversion reality check:</strong> Cold outreach at your level will convert roughly 1 in 10–15 conversations. So 100 messages → 10–15 replies → 5–7 calls → 3–5 clients. This is the math. Volume is the job.</div>
+    </div>
+  </div>
+
+</div>
+```
+
+  </div>
+
+  <!-- ============ PHASE 3 ============ -->
+
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">03</div>
+      <div class="phase-info">
+        <div class="phase-title" style="color:var(--accent3)">Final Push — Hit £2,100 MRR & Move Out</div>
+        <div class="phase-dates">22 MAY – 31 MAY · WEEK 3–4 · Days 15–24</div>
+      </div>
+    </div>
+    <div class="days">
+
+```
+  <div class="day">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">DAYS 15–18</span>
+      <span class="day-date">22–25 May</span>
+      <span class="day-title">Close Clients 5–6 + Agency Contract Prep</span>
+      <div class="day-tags"><span class="tag tag-close">Close</span><span class="tag tag-admin">Admin</span></div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <ul class="task-list">
+        <li><span class="task-icon">🎯</span><span><strong>Target: 6 clients by 25th May = £1,800 MRR.</strong> You need 2 more closes from your pipeline this week. Anyone who's been warm but hasn't signed — follow up with urgency: "I have one spot left this month before I'm at capacity."</span></li>
+        <li><span class="task-icon">🏠</span><span><strong>Rental prep:</strong> Contact the agency with your rent reference. You'll need: proof of income (bank statement showing retainer payments), references if needed. By this point you should have 4+ months of payments incoming to show.</span></li>
+        <li><span class="task-icon">📋</span><span>Prepare a simple "income summary" document showing your MRR, client names (or "Client A/B/C" anonymised), and recurring payment dates. Some agencies accept this for self-employed applicants.</span></li>
+        <li><span class="task-icon">⚙️</span><span>Any client sites not yet launched — push to deliver by 25th. Delivered = invoice + retainer starts = real money.</span></li>
+      </ul>
+      <div class="time-note">⏱ Mixed week — college Mon/Fri, volunteering Tue, class Tue/Wed. Use Thu and Sat hard.</div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">DAYS 19–21</span>
+      <span class="day-date">26–28 May</span>
+      <span class="day-title">Client 7 + Deposit Payment to Agency</span>
+      <div class="day-tags"><span class="tag tag-money">Money</span><span class="tag tag-close">Close</span></div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <ul class="task-list">
+        <li><span class="task-icon">🎯</span><span><strong>Target: 7 clients = £2,100 MRR.</strong> Close client 7 this week. At this point your pipeline should have 5–10 warm conversations — this close should come from follow-ups not cold outreach.</span></li>
+        <li><span class="task-icon">💰</span><span><strong>Pay deposit to agency.</strong> You need £500 deposit + £862 first month = £1,362 minimum to secure the place. By day 21 you should have collected at least this in retainer payments if 4+ clients paid on time.</span></li>
+        <li><span class="task-icon">🏠</span><span>Sign rental agreement. Get keys confirmed. Plan move date for 30–31st May.</span></li>
+        <li><span class="task-icon">📋</span><span>Set up a <strong>recurring payment reminder</strong> — on the 1st of each month, message all retainer clients: "Hi [Name], just a heads up — your monthly retainer of £300 is due today. Here are my payment details: [Revolut]. Thanks!"</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">DAYS 22–24</span>
+      <span class="day-date">29–31 May</span>
+      <span class="day-title">Move Out + June MRR Secured</span>
+      <div class="day-tags"><span class="tag tag-money">Money</span><span class="tag tag-setup">Setup</span></div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <ul class="task-list">
+        <li><span class="task-icon">🏠</span><span>Move out by 31st May. Keep it minimal — you don't need much to start. Essentials only.</span></li>
+        <li><span class="task-icon">💳</span><span>Open a <strong>Starling Business Account</strong> (free, same day, works on mobile) once you have your own address. This becomes your proper business bank account — more professional than personal Revolut for future invoicing.</span></li>
+        <li><span class="task-icon">📊</span><span>June 1st: collect all retainer payments. You should have 7 x £300 = £2,100 incoming. This covers rent (£862) and leaves £1,238 for living costs, reinvestment, and growth.</span></li>
+        <li><span class="task-icon">🎯</span><span>Set a June target: 10 clients = £3,000 MRR. Start onboarding 3 more from your existing pipeline. You'll have built momentum and a testimonial by now.</span></li>
+      </ul>
+      <div class="task-note"><strong>You're out.</strong> From here it's about growth, not survival. Keep the outreach going — 5 messages a day is enough to maintain a healthy pipeline once you're at 7+ clients.</div>
+    </div>
+  </div>
+
+</div>
+```
+
+  </div>
+
+  <!-- INCOME PROJECTION -->
+
+  <div class="income-strip">
+    <div class="income-title">Income Projection — May to June</div>
+    <div class="income-rows">
+      <div class="income-row"><span class="ir-label">Week 1 (by 14 May) — 1 client signed</span><span class="ir-val">£300</span></div>
+      <div class="income-row"><span class="ir-label">Week 2 (by 21 May) — 4 clients total</span><span class="ir-val">£1,200 MRR</span></div>
+      <div class="income-row"><span class="ir-label">Week 3 (by 28 May) — 6 clients total</span><span class="ir-val">£1,800 MRR</span></div>
+      <div class="income-row"><span class="ir-label">End of May — 7 clients total</span><span class="ir-val">£2,100 MRR</span></div>
+      <div class="income-row"><span class="ir-label">Deposit + First Month Rent</span><span class="ir-val" style="color:var(--accent3)">−£1,362</span></div>
+      <div class="income-row"><span class="ir-label">Float / Buffer remaining</span><span class="ir-val">~£738</span></div>
+    </div>
+    <div class="income-total">
+      <span class="it-label">June 1st MRR (7 clients)</span>
+      <span class="it-val">£2,100 / mo</span>
+    </div>
+  </div>
+
+  <!-- INFRASTRUCTURE QUICK REF -->
+
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">⚙</div>
+      <div class="phase-info">
+        <div class="phase-title" style="color:var(--muted)">Infrastructure — What to Use & What It Costs</div>
+        <div class="phase-dates">Set up in Week 1 · All tools chosen for your £45 budget</div>
+      </div>
+    </div>
+    <table class="setup-table">
+      <thead>
+        <tr><th>What</th><th>Tool</th><th>Cost</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Portfolio hosting</td><td>Vercel</td><td class="free">FREE</td><td>Already live</td></tr>
+        <tr><td>Client site hosting</td><td>Vercel</td><td class="free">FREE</td><td>Free tier covers multiple projects</td></tr>
+        <tr><td>Business email</td><td>Zoho Mail</td><td class="free">FREE</td><td>1 user free with custom domain</td></tr>
+        <tr><td>Client domains</td><td>Namecheap</td><td class="cost">£8–12/yr</td><td>Invoice to client — not your cost</td></tr>
+        <tr><td>DNS / SSL</td><td>Cloudflare</td><td class="free">FREE</td><td>Always use this in front of Vercel</td></tr>
+        <tr><td>Payments (now)</td><td>Revolut + PayPal</td><td class="free">FREE</td><td>Bank transfer via Revolut preferred</td></tr>
+        <tr><td>Payments (June+)</td><td>Starling Business</td><td class="free">FREE</td><td>Open once you have your own address</td></tr>
+        <tr><td>Contracts</td><td>PDF via WhatsApp</td><td class="free">FREE</td><td>Simply-Docs free template to start</td></tr>
+        <tr><td>Client tracker</td><td>Google Sheets</td><td class="free">FREE</td><td>Keep it simple — one sheet</td></tr>
+        <tr><td>Outreach CRM</td><td>Google Sheets</td><td class="free">FREE</td><td>Name, contact, status, date, notes</td></tr>
+        <tr><td>Invoicing</td><td>Wave (app)</td><td class="free">FREE</td><td>Professional PDF invoices, free forever</td></tr>
+        <tr><td>Code / version control</td><td>GitHub + VS Code</td><td class="free">FREE</td><td>Already have this presumably</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- WARNINGS -->
+
+  <div class="footer-note">
+    <h3>⚠ Critical Risks — Know These Now</h3>
+    <p><strong>Clients delaying payment:</strong> Always collect the first month upfront before doing any work. No exceptions. "I'll pay after I see it" is a red flag — politely decline and move on.</p>
+    <p><strong>Scope creep:</strong> Define what's included in £300/mo clearly in writing. 2 hours of edits. Hosting. Updates. NOT redesigns, NOT new features. Those are quoted separately.</p>
+    <p><strong>Your schedule is tight:</strong> You have roughly 3–4 free hours on college days and 8+ on free days. Guard the free days (Thu, Sat, Sun) fiercely — those are your money-making windows.</p>
+    <p><strong>The rent timeline is tight:</strong> You need 4+ clients paying before you can safely pay deposit and first month. Don't pay the agency until the money is in your Revolut. Don't commit to a move date until you can cover it.</p>
+    <p><strong>Keep the phone and setup hidden:</strong> Until you're out, operational security matters. Don't get this shut down in the last week.</p>
+    <p><strong>Ask me to help you find more clients</strong> in a separate chat as you mentioned — I can pull niches, locations, and even help you write personalised outreach for specific businesses.</p>
+  </div>
+
+</div>
+
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.day-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.day-header').forEach(h => h.classList.remove('open'));
+  if (!isOpen) {
+    body.classList.add('open');
+    header.classList.add('open');
+  }
+}
+</script>
+
+</body>
+</html>
